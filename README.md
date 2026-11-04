@@ -1,152 +1,47 @@
-# F1 Minimal API 🏎️
+# Formula 1 Drivers API
 
-Uma API minimalista da Fórmula 1 desenvolvida com Node.js, TypeScript e Fastify. Esta API oferece operações CRUD básicas para gerenciar informações de pilotos da F1.
+API REST para consultar e manter dados demonstrativos de pilotos de Fórmula 1. O projeto oferece operações CRUD, filtros por equipe e consultas de estatísticas.
 
-## 🚀 Tecnologias
+## Tecnologias
 
-- **Node.js** - Runtime JavaScript
-- **TypeScript** - Superset tipado do JavaScript
-- **Fastify** - Framework web rápido e eficiente
-- **CORS** - Middleware para Cross-Origin Resource Sharing
+Node.js, TypeScript, Fastify e CORS.
 
-## 📦 Instalação
+## Executar localmente
 
-1. Clone o repositório:
+Requisitos: Node.js e npm.
+
 ```bash
-git clone <url-do-repositorio>
-cd f1-minimal-api
-```
-
-2. Instale as dependências:
-```bash
+git clone https://github.com/CampiteliRafael/api_formula1.git
+cd api_formula1
 npm install
-```
-
-3. Configure as variáveis de ambiente:
-```bash
 cp .env.example .env
-```
-
-## 🏃‍♂️ Como executar
-
-### Desenvolvimento
-```bash
 npm run dev
 ```
 
-### Produção
+A API fica disponível em `http://localhost:3000`. Para compilar e iniciar a versão de produção:
+
 ```bash
 npm run build
 npm start
 ```
 
-A API estará disponível em `http://localhost:3000`
+## Endpoints
 
-## 📚 Endpoints da API
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/` | Informações da API |
+| GET | `/health` | Verificação de disponibilidade |
+| GET | `/drivers` | Lista pilotos |
+| GET | `/drivers/:id` | Consulta piloto por identificador |
+| GET | `/drivers/search?team=<nome>` | Filtra pilotos por equipe |
+| GET | `/drivers/champions` | Lista campeões mundiais |
+| GET | `/drivers/stats` | Consulta estatísticas |
+| POST | `/drivers` | Cadastra piloto |
+| PUT | `/drivers/:id` | Atualiza piloto |
+| DELETE | `/drivers/:id` | Remove piloto |
 
-### Informações Gerais
-- `GET /` - Informações da API
-- `GET /health` - Health check
+## Modelo de dados
 
-### Pilotos
-- `GET /drivers` - Listar todos os pilotos
-- `GET /drivers/:id` - Buscar piloto por ID
-- `GET /drivers/search?team=<nome>` - Buscar pilotos por equipe
-- `GET /drivers/champions` - Listar apenas campeões mundiais
-- `GET /drivers/stats` - Estatísticas gerais
-- `POST /drivers` - Criar novo piloto
-- `PUT /drivers/:id` - Atualizar piloto
-- `DELETE /drivers/:id` - Deletar piloto
+Um piloto inclui identificador, nome, equipe, nacionalidade, idade, títulos, vitórias e pódios.
 
-## 📝 Exemplos de Uso
-
-### Listar todos os pilotos
-```bash
-curl http://localhost:3000/drivers
-```
-
-### Buscar piloto por ID
-```bash
-curl http://localhost:3000/drivers/1
-```
-
-### Criar novo piloto
-```bash
-curl -X POST http://localhost:3000/drivers \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Fernando Alonso",
-    "team": "Aston Martin",
-    "nationality": "Spanish",
-    "age": 42,
-    "championships": 2,
-    "wins": 32,
-    "podiums": 98
-  }'
-```
-
-### Atualizar piloto
-```bash
-curl -X PUT http://localhost:3000/drivers/1 \
-  -H "Content-Type: application/json" \
-  -d '{
-    "wins": 55,
-    "podiums": 100
-  }'
-```
-
-### Deletar piloto
-```bash
-curl -X DELETE http://localhost:3000/drivers/1
-```
-
-### Buscar por equipe
-```bash
-curl "http://localhost:3000/drivers/search?team=McLaren"
-```
-
-## 🏗️ Estrutura do Projeto
-
-```
-src/
-├── data/           # Dados simulados
-│   └── drivers.ts
-├── routes/         # Definição das rotas
-│   └── driverRoutes.ts
-├── services/       # Lógica de negócio
-│   └── driverService.ts
-├── types/          # Definições de tipos TypeScript
-│   └── driver.ts
-└── server.ts       # Servidor principal
-```
-
-## 📊 Modelo de Dados
-
-### Driver
-```typescript
-interface Driver {
-  id: number;
-  name: string;
-  team: string;
-  nationality: string;
-  age: number;
-  championships: number;
-  wins: number;
-  podiums: number;
-}
-```
-
-## 🔧 Scripts Disponíveis
-
-- `npm run dev` - Executa em modo desenvolvimento com hot reload
-- `npm run build` - Compila o TypeScript para JavaScript
-- `npm start` - Executa a versão compilada
-- `npm run clean` - Remove a pasta dist
-
-## 🏎️ Sobre a Fórmula 1
-
-Esta API contém dados simulados de pilotos da Fórmula 1. Os dados são mantidos em memória e são resetados a cada reinicialização do servidor. Para um ambiente de produção, considere integrar com um banco de dados real.
-
----
-
-Desenvolvido com ❤️ para os fãs da Fórmula 1!
+Os dados são mantidos em memória e reiniciados quando o servidor reinicia. O projeto é demonstrativo e não utiliza banco persistente.
